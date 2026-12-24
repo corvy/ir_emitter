@@ -1,0 +1,491 @@
+# Krinner Lumix Christmas tree lights, ESPHome codes.
+# Put this file next to ir_blaster.yaml and include it there under "packages:".
+
+light:
+  - platform: binary
+    name: "Krinner A"
+    restore_mode: RESTORE_DEFAULT_OFF
+    output: krinner_dummy
+    on_turn_on:
+      - output.turn_on: krinner_a_brightness_1
+    on_turn_off:
+      - output.turn_on: krinner_a_off
+  - platform: binary
+    name: "Krinner B"
+    restore_mode: RESTORE_DEFAULT_OFF
+    output: krinner_dummy
+    on_turn_on:
+      - output.turn_on: krinner_b_brightness_1
+    on_turn_off:
+      - output.turn_on: krinner_b_off
+  - platform: binary
+    name: "Krinner C"
+    restore_mode: RESTORE_DEFAULT_OFF
+    output: krinner_dummy
+    on_turn_on:
+      - output.turn_on: krinner_c_brightness_1
+    on_turn_off:
+      - output.turn_on: krinner_c_off
+
+button:
+  - platform: template
+    name: "Krinner A Brightness 1"
+    on_press:
+      - output.turn_on: krinner_a_brightness_1
+  - platform: template
+    name: "Krinner A Brightness 2"
+    on_press:
+      - output.turn_on: krinner_a_brightness_2
+  - platform: template
+    name: "Krinner A Brightness 3"
+    on_press:
+      - output.turn_on: krinner_a_brightness_3
+  - platform: template
+    name: "Krinner A Brightness 4"
+    on_press:
+      - output.turn_on: krinner_a_brightness_4
+  - platform: template
+    name: "Krinner A Brightness 5"
+    on_press:
+      - output.turn_on: krinner_a_brightness_5
+  - platform: template
+    name: "Krinner A Timer Start"
+    on_press:
+      - output.turn_on: krinner_a_timer_start
+  - platform: template
+    name: "Krinner A Timer Stop"
+    on_press:
+      - output.turn_on: krinner_a_timer_stop
+  - platform: template
+    name: "Krinner A Slow Blink"
+    on_press:
+      - output.turn_on: krinner_a_slow_blink
+  - platform: template
+    name: "Krinner A Fast Blink"
+    on_press:
+      - output.turn_on: krinner_a_fast_blink
+  - platform: template
+    name: "Krinner A Superlight"
+    on_press:
+      - output.turn_on: krinner_a_superlight
+  - platform: template
+    name: "Krinner B Brightness 1"
+    on_press:
+      - output.turn_on: krinner_b_brightness_1
+  - platform: template
+    name: "Krinner B Brightness 2"
+    on_press:
+      - output.turn_on: krinner_b_brightness_2
+  - platform: template
+    name: "Krinner B Brightness 3"
+    on_press:
+      - output.turn_on: krinner_b_brightness_3
+  - platform: template
+    name: "Krinner B Brightness 4"
+    on_press:
+      - output.turn_on: krinner_b_brightness_4
+  - platform: template
+    name: "Krinner B Brightness 5"
+    on_press:
+      - output.turn_on: krinner_b_brightness_5
+  - platform: template
+    name: "Krinner B Timer Start"
+    on_press:
+      - output.turn_on: krinner_b_timer_start
+  - platform: template
+    name: "Krinner B Timer Stop"
+    on_press:
+      - output.turn_on: krinner_b_timer_stop
+  - platform: template
+    name: "Krinner B Slow Blink"
+    on_press:
+      - output.turn_on: krinner_b_slow_blink
+  - platform: template
+    name: "Krinner B Fast Blink"
+    on_press:
+      - output.turn_on: krinner_b_fast_blink
+  - platform: template
+    name: "Krinner B Superlight"
+    on_press:
+      - output.turn_on: krinner_b_superlight
+  - platform: template
+    name: "Krinner C Brightness 1"
+    on_press:
+      - output.turn_on: krinner_c_brightness_1
+  - platform: template
+    name: "Krinner C Brightness 2"
+    on_press:
+      - output.turn_on: krinner_c_brightness_2
+  - platform: template
+    name: "Krinner C Brightness 3"
+    on_press:
+      - output.turn_on: krinner_c_brightness_3
+  - platform: template
+    name: "Krinner C Brightness 4"
+    on_press:
+      - output.turn_on: krinner_c_brightness_4
+  - platform: template
+    name: "Krinner C Brightness 5"
+    on_press:
+      - output.turn_on: krinner_c_brightness_5
+  - platform: template
+    name: "Krinner C Timer Start"
+    on_press:
+      - output.turn_on: krinner_c_timer_start
+  - platform: template
+    name: "Krinner C Timer Stop"
+    on_press:
+      - output.turn_on: krinner_c_timer_stop
+  - platform: template
+    name: "Krinner C Slow Blink"
+    on_press:
+      - output.turn_on: krinner_c_slow_blink
+  - platform: template
+    name: "Krinner C Fast Blink"
+    on_press:
+      - output.turn_on: krinner_c_fast_blink
+  - platform: template
+    name: "Krinner C Superlight"
+    on_press:
+      - output.turn_on: krinner_c_superlight
+
+output:
+  # The lights need an output, but the codes are sent by on_turn_on and on_turn_off.
+  - platform: template
+    type: binary
+    id: krinner_dummy
+    write_action:
+      - lambda: "return;"
+  # Channel A
+  - platform: template
+    type: binary
+    id: krinner_a_brightness_1
+    write_action:
+      - remote_transmitter.transmit_raw:
+          code: [2000,-1000,400,-1000,400,-400,1000,-1000,400,-1000,400,-400,1000,-1000,400,-1000,400,-400,2000,-5600]
+          carrier_frequency: 38kHz
+          repeat:
+            times: 15
+            wait_time: 16ms
+  - platform: template
+    type: binary
+    id: krinner_a_off
+    write_action:
+      - remote_transmitter.transmit_raw:
+          code: [2000,-1000,400,-1000,400,-400,1000,-1000,400,-1000,400,-400,1000,-400,1000,-400,1000,-400,2000,-5600]
+          carrier_frequency: 38kHz
+          repeat:
+            times: 15
+            wait_time: 16ms
+  - platform: template
+    type: binary
+    id: krinner_a_brightness_2
+    write_action:
+      - remote_transmitter.transmit_raw:
+          code: [2000,-1000,400,-1000,400,-400,1000,-400,1000,-1000,400,-400,1000,-1000,400,-1000,400,-400,2000,-5600]
+          carrier_frequency: 38kHz
+          repeat:
+            times: 15
+            wait_time: 16ms
+  - platform: template
+    type: binary
+    id: krinner_a_brightness_3
+    write_action:
+      - remote_transmitter.transmit_raw:
+          code: [2000,-1000,400,-400,1000,-1000,400,-1000,400,-1000,400,-400,1000,-1000,400,-1000,400,-400,2000,-5600]
+          carrier_frequency: 38kHz
+          repeat:
+            times: 15
+            wait_time: 16ms
+  - platform: template
+    type: binary
+    id: krinner_a_brightness_4
+    write_action:
+      - remote_transmitter.transmit_raw:
+          code: [2000,-1000,400,-400,1000,-1000,400,-400,1000,-1000,400,-400,1000,-1000,400,-1000,400,-400,2000,-5600]
+          carrier_frequency: 38kHz
+          repeat:
+            times: 15
+            wait_time: 16ms
+  - platform: template
+    type: binary
+    id: krinner_a_brightness_5
+    write_action:
+      - remote_transmitter.transmit_raw:
+          code: [2000,-1000,400,-400,1000,-400,1000,-1000,400,-1000,400,-400,1000,-1000,400,-1000,400,-400,2000,-5600]
+          carrier_frequency: 38kHz
+          repeat:
+            times: 15
+            wait_time: 16ms
+  - platform: template
+    type: binary
+    id: krinner_a_timer_start
+    write_action:
+      - remote_transmitter.transmit_raw:
+          code: [2000,-400,1000,-1000,400,-400,1000,-1000,400,-1000,400,-400,1000,-1000,400,-400,1000,-400,2000,-5600]
+          carrier_frequency: 38kHz
+          repeat:
+            times: 15
+            wait_time: 16ms
+  - platform: template
+    type: binary
+    id: krinner_a_timer_stop
+    write_action:
+      - remote_transmitter.transmit_raw:
+          code: [2000,-400,1000,-1000,400,-400,1000,-1000,400,-1000,400,-400,1000,-400,1000,-1000,400,-400,2000,-5600]
+          carrier_frequency: 38kHz
+          repeat:
+            times: 15
+            wait_time: 16ms
+  - platform: template
+    type: binary
+    id: krinner_a_slow_blink
+    write_action:
+      - remote_transmitter.transmit_raw:
+          code: [2000,-1000,400,-1000,400,-400,1000,-1000,400,-1000,400,-400,1000,-400,1000,-1000,400,-400,2000,-5600]
+          carrier_frequency: 38kHz
+          repeat:
+            times: 15
+            wait_time: 16ms
+  - platform: template
+    type: binary
+    id: krinner_a_fast_blink
+    write_action:
+      - remote_transmitter.transmit_raw:
+          code: [2000,-1000,400,-1000,400,-400,1000,-1000,400,-1000,400,-400,1000,-1000,400,-400,1000,-400,2000,-5600]
+          carrier_frequency: 38kHz
+          repeat:
+            times: 15
+            wait_time: 16ms
+  - platform: template
+    type: binary
+    id: krinner_a_superlight
+    write_action:
+      - remote_transmitter.transmit_raw:
+          code: [2000,-400,1000,-1000,400,-400,1000,-1000,400,-1000,400,-400,1000,-400,1000,-400,1000,-400,2000,-5600]
+          carrier_frequency: 38kHz
+          repeat:
+            times: 15
+            wait_time: 16ms
+  # Channel B
+  - platform: template
+    type: binary
+    id: krinner_b_brightness_1
+    write_action:
+      - remote_transmitter.transmit_raw:
+          code: [2000,-1000,400,-1000,400,-400,1000,-1000,400,-1000,400,-1000,400,-1000,400,-1000,400,-400,2000,-5600]
+          carrier_frequency: 38kHz
+          repeat:
+            times: 15
+            wait_time: 16ms
+  - platform: template
+    type: binary
+    id: krinner_b_off
+    write_action:
+      - remote_transmitter.transmit_raw:
+          code: [2000,-1000,400,-1000,400,-400,1000,-1000,400,-1000,400,-1000,400,-400,1000,-400,1000,-400,2000,-5600]
+          carrier_frequency: 38kHz
+          repeat:
+            times: 15
+            wait_time: 16ms
+  - platform: template
+    type: binary
+    id: krinner_b_brightness_2
+    write_action:
+      - remote_transmitter.transmit_raw:
+          code: [2000,-1000,400,-1000,400,-400,1000,-400,1000,-1000,400,-1000,400,-1000,400,-1000,400,-400,2000,-5600]
+          carrier_frequency: 38kHz
+          repeat:
+            times: 15
+            wait_time: 16ms
+  - platform: template
+    type: binary
+    id: krinner_b_brightness_3
+    write_action:
+      - remote_transmitter.transmit_raw:
+          code: [2000,-1000,400,-400,1000,-1000,400,-1000,400,-1000,400,-1000,400,-1000,400,-1000,400,-400,2000,-5600]
+          carrier_frequency: 38kHz
+          repeat:
+            times: 15
+            wait_time: 16ms
+  - platform: template
+    type: binary
+    id: krinner_b_brightness_4
+    write_action:
+      - remote_transmitter.transmit_raw:
+          code: [2000,-1000,400,-400,1000,-1000,400,-400,1000,-1000,400,-1000,400,-1000,400,-1000,400,-400,2000,-5600]
+          carrier_frequency: 38kHz
+          repeat:
+            times: 15
+            wait_time: 16ms
+  - platform: template
+    type: binary
+    id: krinner_b_brightness_5
+    write_action:
+      - remote_transmitter.transmit_raw:
+          code: [2000,-1000,400,-400,1000,-400,1000,-1000,400,-1000,400,-1000,400,-1000,400,-1000,400,-400,2000,-5600]
+          carrier_frequency: 38kHz
+          repeat:
+            times: 15
+            wait_time: 16ms
+  - platform: template
+    type: binary
+    id: krinner_b_timer_start
+    write_action:
+      - remote_transmitter.transmit_raw:
+          code: [2000,-400,1000,-1000,400,-400,1000,-1000,400,-1000,400,-1000,400,-1000,400,-400,1000,-400,2000,-5600]
+          carrier_frequency: 38kHz
+          repeat:
+            times: 15
+            wait_time: 16ms
+  - platform: template
+    type: binary
+    id: krinner_b_timer_stop
+    write_action:
+      - remote_transmitter.transmit_raw:
+          code: [2000,-400,1000,-1000,400,-400,1000,-1000,400,-1000,400,-1000,400,-400,1000,-1000,400,-400,2000,-5600]
+          carrier_frequency: 38kHz
+          repeat:
+            times: 15
+            wait_time: 16ms
+  - platform: template
+    type: binary
+    id: krinner_b_slow_blink
+    write_action:
+      - remote_transmitter.transmit_raw:
+          code: [2000,-1000,400,-1000,400,-400,1000,-1000,400,-1000,400,-1000,400,-400,1000,-1000,400,-400,2000,-5600]
+          carrier_frequency: 38kHz
+          repeat:
+            times: 15
+            wait_time: 16ms
+  - platform: template
+    type: binary
+    id: krinner_b_fast_blink
+    write_action:
+      - remote_transmitter.transmit_raw:
+          code: [2000,-1000,400,-1000,400,-400,1000,-1000,400,-1000,400,-1000,400,-1000,400,-400,1000,-400,2000,-5600]
+          carrier_frequency: 38kHz
+          repeat:
+            times: 15
+            wait_time: 16ms
+  - platform: template
+    type: binary
+    id: krinner_b_superlight
+    write_action:
+      - remote_transmitter.transmit_raw:
+          code: [2000,-400,1000,-1000,400,-400,1000,-1000,400,-1000,400,-1000,400,-400,1000,-400,1000,-400,2000,-5600]
+          carrier_frequency: 38kHz
+          repeat:
+            times: 15
+            wait_time: 16ms
+  # Channel C
+  - platform: template
+    type: binary
+    id: krinner_c_brightness_1
+    write_action:
+      - remote_transmitter.transmit_raw:
+          code: [2000,-1000,400,-1000,400,-400,1000,-1000,400,-400,1000,-1000,400,-1000,400,-1000,400,-400,2000,-5600]
+          carrier_frequency: 38kHz
+          repeat:
+            times: 15
+            wait_time: 16ms
+  - platform: template
+    type: binary
+    id: krinner_c_off
+    write_action:
+      - remote_transmitter.transmit_raw:
+          code: [2000,-1000,400,-1000,400,-400,1000,-1000,400,-400,1000,-1000,400,-400,1000,-400,1000,-400,2000,-5600]
+          carrier_frequency: 38kHz
+          repeat:
+            times: 15
+            wait_time: 16ms
+  - platform: template
+    type: binary
+    id: krinner_c_brightness_2
+    write_action:
+      - remote_transmitter.transmit_raw:
+          code: [2000,-1000,400,-1000,400,-400,1000,-400,1000,-400,1000,-1000,400,-1000,400,-1000,400,-400,2000,-5600]
+          carrier_frequency: 38kHz
+          repeat:
+            times: 15
+            wait_time: 16ms
+  - platform: template
+    type: binary
+    id: krinner_c_brightness_3
+    write_action:
+      - remote_transmitter.transmit_raw:
+          code: [2000,-1000,400,-400,1000,-1000,400,-1000,400,-400,1000,-1000,400,-1000,400,-1000,400,-400,2000,-5600]
+          carrier_frequency: 38kHz
+          repeat:
+            times: 15
+            wait_time: 16ms
+  - platform: template
+    type: binary
+    id: krinner_c_brightness_4
+    write_action:
+      - remote_transmitter.transmit_raw:
+          code: [2000,-1000,400,-400,1000,-1000,400,-400,1000,-400,1000,-1000,400,-1000,400,-1000,400,-400,2000,-5600]
+          carrier_frequency: 38kHz
+          repeat:
+            times: 15
+            wait_time: 16ms
+  - platform: template
+    type: binary
+    id: krinner_c_brightness_5
+    write_action:
+      - remote_transmitter.transmit_raw:
+          code: [2000,-1000,400,-400,1000,-400,1000,-1000,400,-400,1000,-1000,400,-1000,400,-1000,400,-400,2000,-5600]
+          carrier_frequency: 38kHz
+          repeat:
+            times: 15
+            wait_time: 16ms
+  - platform: template
+    type: binary
+    id: krinner_c_timer_start
+    write_action:
+      - remote_transmitter.transmit_raw:
+          code: [2000,-400,1000,-1000,400,-400,1000,-1000,400,-400,1000,-1000,400,-1000,400,-400,1000,-400,2000,-5600]
+          carrier_frequency: 38kHz
+          repeat:
+            times: 15
+            wait_time: 16ms
+  - platform: template
+    type: binary
+    id: krinner_c_timer_stop
+    write_action:
+      - remote_transmitter.transmit_raw:
+          code: [2000,-400,1000,-1000,400,-400,1000,-1000,400,-400,1000,-1000,400,-400,1000,-1000,400,-400,2000,-5600]
+          carrier_frequency: 38kHz
+          repeat:
+            times: 15
+            wait_time: 16ms
+  - platform: template
+    type: binary
+    id: krinner_c_slow_blink
+    write_action:
+      - remote_transmitter.transmit_raw:
+          code: [2000,-1000,400,-1000,400,-400,1000,-1000,400,-400,1000,-1000,400,-400,1000,-1000,400,-400,2000,-5600]
+          carrier_frequency: 38kHz
+          repeat:
+            times: 15
+            wait_time: 16ms
+  - platform: template
+    type: binary
+    id: krinner_c_fast_blink
+    write_action:
+      - remote_transmitter.transmit_raw:
+          code: [2000,-1000,400,-1000,400,-400,1000,-1000,400,-400,1000,-1000,400,-1000,400,-400,1000,-400,2000,-5600]
+          carrier_frequency: 38kHz
+          repeat:
+            times: 15
+            wait_time: 16ms
+  - platform: template
+    type: binary
+    id: krinner_c_superlight
+    write_action:
+      - remote_transmitter.transmit_raw:
+          code: [2000,-400,1000,-1000,400,-400,1000,-1000,400,-400,1000,-1000,400,-400,1000,-400,1000,-400,2000,-5600]
+          carrier_frequency: 38kHz
+          repeat:
+            times: 15
+            wait_time: 16ms

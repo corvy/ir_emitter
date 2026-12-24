@@ -1,0 +1,37 @@
+# Template for your own device.
+#
+# 1. Copy this file to /config/packages/ and give it a name like my_device.yaml
+#    (small letters, numbers and underscores only).
+# 2. Replace every PASTE_... text with a code from a device page, or one you learned yourself.
+# 3. Change the names. Every unique_id must be different from all others.
+# 4. Copy a block to add more lights or buttons, and delete the ones you do not need.
+# 5. If the device does not always react, add "times: 3" under "code:" to send the code three times.
+#
+# Needs the script from ir_send.yaml in the same folder in this repo.
+
+template:
+  - light:
+      - name: "My Device"
+        unique_id: ir_my_device
+        turn_on:
+          - action: script.ir_send
+            data:
+              code: "PASTE_ON_CODE_HERE"
+        turn_off:
+          - action: script.ir_send
+            data:
+              code: "PASTE_OFF_CODE_HERE"
+
+  - button:
+      - name: "My Device Function 1"
+        unique_id: ir_my_device_function_1
+        press:
+          - action: script.ir_send
+            data:
+              code: "PASTE_CODE_HERE"
+      - name: "My Device Function 2"
+        unique_id: ir_my_device_function_2
+        press:
+          - action: script.ir_send
+            data:
+              code: "PASTE_CODE_HERE"

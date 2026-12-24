@@ -1,0 +1,47 @@
+# Kremmerhuset cube lights (Z19202), ESPHome codes.
+# Put this file next to ir_blaster.yaml and include it there under "packages:".
+
+light:
+  - platform: binary
+    name: "Cube Lights"
+    restore_mode: RESTORE_DEFAULT_OFF
+    output: cube_lights_dummy
+    on_turn_on:
+      - output.turn_on: cube_lights_on
+    on_turn_off:
+      - output.turn_on: cube_lights_off
+
+button:
+  - platform: template
+    name: "Cube Lights Timer 6h"
+    on_press:
+      - output.turn_on: cube_lights_timer_6h
+
+output:
+  # The lights need an output, but the codes are sent by on_turn_on and on_turn_off.
+  - platform: template
+    type: binary
+    id: cube_lights_dummy
+    write_action:
+      - lambda: "return;"
+  - platform: template
+    type: binary
+    id: cube_lights_on
+    write_action:
+      - remote_transmitter.transmit_nec:
+          address: 0xFF00
+          command: 0xC639
+  - platform: template
+    type: binary
+    id: cube_lights_off
+    write_action:
+      - remote_transmitter.transmit_nec:
+          address: 0xFF00
+          command: 0xF609
+  - platform: template
+    type: binary
+    id: cube_lights_timer_6h
+    write_action:
+      - remote_transmitter.transmit_nec:
+          address: 0xFF00
+          command: 0xE718

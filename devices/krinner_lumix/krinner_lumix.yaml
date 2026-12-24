@@ -1,0 +1,241 @@
+# Krinner Lumix Christmas tree lights for Home Assistant, sent with a Tuya/Zosung IR blaster (such as the Moes UFO-R11).
+# Copy to /config/packages/krinner_lumix.yaml. Needs the script from home_assistant/ir_send.yaml.
+
+template:
+  - light:
+      - name: "Krinner A"
+        unique_id: ir_krinner_a
+        turn_on:
+          - action: script.ir_send
+            data:
+              code: "BdAH6AOQAUADQAXgDQsD0AdgVOCXJw=="
+              times: 3
+        turn_off:
+          - action: script.ir_send
+            data:
+              code: "BdAH6AOQAUADQAXgAwvgAQMD0AdgVOCXJw=="
+              times: 3
+      - name: "Krinner B"
+        unique_id: ir_krinner_b
+        turn_on:
+          - action: script.ir_send
+            data:
+              code: "BdAH6AOQAUADQAXAC+ADAwWQAdAHYFTglyc="
+              times: 3
+        turn_off:
+          - action: script.ir_send
+            data:
+              code: "BdAH6AOQAUADQAXAC8APgAMD0AdgVOCXJw=="
+              times: 3
+      - name: "Krinner C"
+        unique_id: ir_krinner_c
+        turn_on:
+          - action: script.ir_send
+            data:
+              code: "BdAH6AOQAUADQAXgAwfgARcD0AdgVOCXJw=="
+              times: 3
+        turn_off:
+          - action: script.ir_send
+            data:
+              code: "BdAH6AOQAUADQAXgBweAAwPQB2BU4Jcn"
+              times: 3
+
+  - button:
+      # Channel A
+      - name: "Krinner A Brightness 1"
+        unique_id: ir_krinner_a_brightness_1
+        press:
+          - action: script.ir_send
+            data:
+              code: "BdAH6AOQAUADQAXgDQsD0AdgVOCXJw=="
+              times: 3
+      - name: "Krinner A Brightness 2"
+        unique_id: ir_krinner_a_brightness_2
+        press:
+          - action: script.ir_send
+            data:
+              code: "BdAH6AOQAUADgAUB6APAC+ABFwPQB2BU4Jcn"
+              times: 3
+      - name: "Krinner A Brightness 3"
+        unique_id: ir_krinner_a_brightness_3
+        press:
+          - action: script.ir_send
+            data:
+              code: "CdAH6AOQAZAB6ANAB8AD4AMPBZAB0AdgVOCXJw=="
+              times: 3
+      - name: "Krinner A Brightness 4"
+        unique_id: ir_krinner_a_brightness_4
+        press:
+          - action: script.ir_send
+            data:
+              code: "CdAH6AOQAZAB6APgCweACwPQB2BU4Jcn"
+              times: 3
+      - name: "Krinner A Brightness 5"
+        unique_id: ir_krinner_a_brightness_5
+        press:
+          - action: script.ir_send
+            data:
+              code: "B9AH6AOQAZABQAUB6AOABYAP4AELA9AHYFTglyc="
+              times: 3
+      - name: "Krinner A Timer Start"
+        unique_id: ir_krinner_a_timer_start
+        press:
+          - action: script.ir_send
+            data:
+              code: "CdAHkAHoA+gDkAHAB+ADC4ANA9AHYFTglyc="
+      - name: "Krinner A Timer Stop"
+        unique_id: ir_krinner_a_timer_stop
+        press:
+          - action: script.ir_send
+            data:
+              code: "CdAHkAHoA+gDkAHAB8AL4AEXA9AHYFTglyc="
+      - name: "Krinner A Slow Blink"
+        unique_id: ir_krinner_a_slow_blink
+        press:
+          - action: script.ir_send
+            data:
+              code: "BdAH6AOQAUADQAXgAwvADwWQAdAHYFTglyc="
+      - name: "Krinner A Fast Blink"
+        unique_id: ir_krinner_a_fast_blink
+        press:
+          - action: script.ir_send
+            data:
+              code: "BdAH6AOQAUADQAXgBwuADQPQB2BU4Jcn"
+      - name: "Krinner A Superlight"
+        unique_id: ir_krinner_a_superlight
+        press:
+          - action: script.ir_send
+            data:
+              code: "CdAHkAHoA+gDkAHAB8AL4AEDA9AHYFTglyc="
+      # Channel B
+      - name: "Krinner B Brightness 1"
+        unique_id: ir_krinner_b_brightness_1
+        press:
+          - action: script.ir_send
+            data:
+              code: "BdAH6AOQAUADQAXAC+ADAwWQAdAHYFTglyc="
+              times: 3
+      - name: "Krinner B Brightness 2"
+        unique_id: ir_krinner_b_brightness_2
+        press:
+          - action: script.ir_send
+            data:
+              code: "BdAH6AOQAUADgAUB6APAD+ABFwPQB2BU4Jcn"
+              times: 3
+      - name: "Krinner B Brightness 3"
+        unique_id: ir_krinner_b_brightness_3
+        press:
+          - action: script.ir_send
+            data:
+              code: "CdAH6AOQAZAB6ANAB+ALAwWQAdAHYFTglyc="
+              times: 3
+      - name: "Krinner B Brightness 4"
+        unique_id: ir_krinner_b_brightness_4
+        press:
+          - action: script.ir_send
+            data:
+              code: "CdAH6AOQAZAB6APgAwfgAwMFkAHQB2BU4Jcn"
+              times: 3
+      - name: "Krinner B Brightness 5"
+        unique_id: ir_krinner_b_brightness_5
+        press:
+          - action: script.ir_send
+            data:
+              code: "B9AH6AOQAZABQAUB6AOABeAFAwWQAdAHYFTglyc="
+              times: 3
+      - name: "Krinner B Timer Start"
+        unique_id: ir_krinner_b_timer_start
+        press:
+          - action: script.ir_send
+            data:
+              code: "CdAHkAHoA+gDkAHAB+ADA4AFA9AHYFTglyc="
+      - name: "Krinner B Timer Stop"
+        unique_id: ir_krinner_b_timer_stop
+        press:
+          - action: script.ir_send
+            data:
+              code: "CdAHkAHoA+gDkAHAB8AD4AEXA9AHYFTglyc="
+      - name: "Krinner B Slow Blink"
+        unique_id: ir_krinner_b_slow_blink
+        press:
+          - action: script.ir_send
+            data:
+              code: "BdAH6AOQAUADQAXAC+ADDwWQAdAHYFTglyc="
+      - name: "Krinner B Fast Blink"
+        unique_id: ir_krinner_b_fast_blink
+        press:
+          - action: script.ir_send
+            data:
+              code: "BdAH6AOQAUADQAXAC+ADEwWQAdAHYFTglyc="
+      - name: "Krinner B Superlight"
+        unique_id: ir_krinner_b_superlight
+        press:
+          - action: script.ir_send
+            data:
+              code: "CdAHkAHoA+gDkAHAB8AD4AEJA9AHYFTglyc="
+      # Channel C
+      - name: "Krinner C Brightness 1"
+        unique_id: ir_krinner_c_brightness_1
+        press:
+          - action: script.ir_send
+            data:
+              code: "BdAH6AOQAUADQAXgAwfgARcD0AdgVOCXJw=="
+              times: 3
+      - name: "Krinner C Brightness 2"
+        unique_id: ir_krinner_c_brightness_2
+        press:
+          - action: script.ir_send
+            data:
+              code: "BdAH6AOQAUADgAWAA+ABCUAXA9AHYFTglyc="
+              times: 3
+      - name: "Krinner C Brightness 3"
+        unique_id: ir_krinner_c_brightness_3
+        press:
+          - action: script.ir_send
+            data:
+              code: "CdAH6AOQAZAB6ANAB+AHC4APA9AHYFTglyc="
+              times: 3
+      - name: "Krinner C Brightness 4"
+        unique_id: ir_krinner_c_brightness_4
+        press:
+          - action: script.ir_send
+            data:
+              code: "CdAH6AOQAZAB6APAB8ALwAMFkAHQB2BU4Jcn"
+              times: 3
+      - name: "Krinner C Brightness 5"
+        unique_id: ir_krinner_c_brightness_5
+        press:
+          - action: script.ir_send
+            data:
+              code: "B9AH6AOQAZABQAUB6APAC4ANgAMFkAHQB2BU4Jcn"
+              times: 3
+      - name: "Krinner C Timer Start"
+        unique_id: ir_krinner_c_timer_start
+        press:
+          - action: script.ir_send
+            data:
+              code: "CdAHkAHoA+gDkAHgBwfACwWQAdAHYFTglyc="
+      - name: "Krinner C Timer Stop"
+        unique_id: ir_krinner_c_timer_stop
+        press:
+          - action: script.ir_send
+            data:
+              code: "CdAHkAHoA+gDkAHgEQcD0AdgVOCXJw=="
+      - name: "Krinner C Slow Blink"
+        unique_id: ir_krinner_c_slow_blink
+        press:
+          - action: script.ir_send
+            data:
+              code: "BdAH6AOQAUADQAXgDQcD0AdgVOCXJw=="
+      - name: "Krinner C Fast Blink"
+        unique_id: ir_krinner_c_fast_blink
+        press:
+          - action: script.ir_send
+            data:
+              code: "BdAH6AOQAUADQAXgAwfACwWQAdAHYFTglyc="
+      - name: "Krinner C Superlight"
+        unique_id: ir_krinner_c_superlight
+        press:
+          - action: script.ir_send
+            data:
+              code: "CdAHkAHoA+gDkAHgCweAAwPQB2BU4Jcn"

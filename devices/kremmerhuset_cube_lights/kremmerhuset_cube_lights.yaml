@@ -1,0 +1,23 @@
+# Kremmerhuset cube lights (Z19202) for Home Assistant, sent with a Tuya/Zosung IR blaster (such as the Moes UFO-R11).
+# Copy to /config/packages/kremmerhuset_cube_lights.yaml. Needs the script from home_assistant/ir_send.yaml.
+
+template:
+  - light:
+      - name: "Cube Lights"
+        unique_id: ir_kremmerhuset_cube_lights
+        turn_on:
+          - action: script.ir_send
+            data:
+              code: "BSgjlBEwAuAXAQGaBuAZA+ALK+ALQ+ALEw=="
+        turn_off:
+          - action: script.ir_send
+            data:
+              code: "BSgjlBEwAuAXAQGaBuAZA+ADK+ATQ+ALTw=="
+
+  - button:
+      - name: "Cube Lights Timer 6h"
+        unique_id: ir_kremmerhuset_cube_lights_timer_6h
+        press:
+          - action: script.ir_send
+            data:
+              code: "BSgjlBEwAuAXAQGaBuAVA+ALK+APP+ALEw=="

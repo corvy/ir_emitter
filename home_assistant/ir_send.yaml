@@ -1,0 +1,36 @@
+# Shared IR sender. Every device file in this repo uses it.
+#
+# This is a script for the Home Assistant UI. Do not put it in the packages folder.
+# See the quick start in README.md for how to add it.
+# Change the entity below to the "IR code to send" entity of your own IR blaster.
+
+alias: IR send
+description: Sends a Tuya IR code, one or more times. Queued, so codes never overlap.
+mode: queued
+max: 30
+fields:
+  code:
+    name: Code
+    description: IR code in Tuya base64 format
+    required: true
+    selector:
+      text:
+  times:
+    name: Times
+    description: How many times to send the code
+    default: 1
+    selector:
+      number:
+        min: 1
+        max: 5
+sequence:
+  - repeat:
+      count: "{{ times | default(1) | int }}"
+      sequence:
+        - action: text.set_value
+          target:
+            entity_id: text.my_ir_blaster_ir_code_to_send   # <-- change this
+          data:
+            value: "{{ code }}"
+        - delay:
+            milliseconds: 1500

@@ -1,0 +1,35 @@
+# Sends a message to your phone when an IR blaster stops responding.
+#
+# This is an automation for the Home Assistant UI. Do not put it in the packages folder.
+# Create a new automation, choose "Edit in YAML" and paste this.
+# Change notify.mobile_app_my_phone to your own phone. If Zigbee2MQTT uses another base topic than
+# zigbee2mqtt, change both topics too.
+
+alias: IR blaster alert
+description: Alerts when Zigbee2MQTT reports two IR timeouts within two minutes, at most every 30 minutes.
+mode: single
+max_exceeded: silent
+triggers:
+  - trigger: mqtt
+    topic: zigbee2mqtt/bridge/logging
+    value_template: "{{ 'fail' if 'IR transmission timed out' in value and value_json.level == 'error' else 'ok' }}"
+    payload: fail
+conditions: []
+actions:
+  - variables:
+      blaster: >-
+        {{ (trigger.payload_json.message | regex_findall("to '([^']+)' failed") | first) | default('The IR blaster') }}
+  - wait_for_trigger:
+      - trigger: mqtt
+        topic: zigbee2mqtt/bridge/logging
+        value_template: "{{ 'fail' if 'IR transmission timed out' in value and value_json.level == 'error' else 'ok' }}"
+        payload: fail
+    timeout:
+      minutes: 2
+    continue_on_timeout: false
+  - action: notify.mobile_app_my_phone   # <-- change this
+    data:
+      title: IR blaster not responding
+      message: "{{ blaster }} is not responding. Take the batteries out for 10 seconds, or replace them."
+  - delay:
+      minutes: 30

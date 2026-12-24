@@ -1,0 +1,59 @@
+# ESPHome IR blaster for an ESP8266 (ESP-01 1M module) with an IR LED.
+# Change the board and the GPIO pins to match your own hardware.
+#
+# Add these to your ESPHome secrets.yaml:
+#   wifi_ssid, wifi_password, fallback_password, api_key, ota_password
+
+substitutions:
+  devicename: ir-blaster
+  friendly_name: IR Blaster
+
+# The devices you want to control. Copy the files from the devices folder in this repo
+# and put them next to this file. Remove the lines you do not need.
+packages:
+  krinner_lumix: !include esphome_krinner_lumix.yaml
+  kremmerhuset_cube_lights: !include esphome_kremmerhuset_cube_lights.yaml
+
+esphome:
+  name: $devicename
+  friendly_name: $friendly_name
+
+esp8266:
+  board: esp01_1m
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+  ap:
+    ssid: ESP-${devicename}
+    password: !secret fallback_password
+
+captive_portal:
+
+api:
+  encryption:
+    key: !secret api_key
+
+ota:
+  - platform: esphome
+    password: !secret ota_password
+
+# Logging over the network only, the serial port is not used
+logger:
+  baud_rate: 0
+
+status_led:
+  pin:
+    number: GPIO4
+
+remote_transmitter:
+  pin: GPIO14
+  carrier_duty_percent: 50%
+
+# Remove the # signs below to learn codes from another remote.
+# Received codes are shown in the ESPHome log.
+#remote_receiver:
+#  pin:
+#    number: GPIO5
+#    inverted: true
+#  dump: all
