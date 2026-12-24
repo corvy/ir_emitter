@@ -1,0 +1,356 @@
+# Stue IR Fjernkontroll (Moes UFO-R11, zigbee2mqtt)
+# Replaces the ESPHome device ir-blaster-livingroom. Codes converted from its YAML.
+# Install: save as /config/packages/living_room_ir.yaml, and have this in configuration.yaml:
+#   homeassistant:
+#     packages: !include_dir_named packages
+# The old ESPHome entities must be renamed or deleted first, so these get the original entity_ids.
+# Using another UFO-R11? Change text.stue_ir_fjernkontroll_ir_code_to_send to your own entity.
+
+script:
+  living_room_ir_send:
+    alias: "Stue IR send"
+    description: "Sends one IR command. Queued, so commands never overlap."
+    mode: queued
+    max: 30
+    fields:
+      command:
+        required: true
+        selector:
+          text:
+    variables:
+      codes:
+        krinner_on_a: "BdAH6AOQAUADQAXgDQsD0AdgVOD/J+D/J+AXJw=="
+        krinner_off_a: "BdAH6AOQAUADQAXgAwvgAQMD0AdgVOD/J+D/J+AXJw=="
+        krinner_tr_a: "CdAHkAHoA+gDkAHAB+ADC4ANA9AHYFTg/yfg/yfgFyc="
+        krinner_sl_a: "BdAH6AOQAUADQAXgAwvADwWQAdAHYFTg/yfg/yfgFyc="
+        krinner_fs_a: "BdAH6AOQAUADQAXgBwuADQPQB2BU4P8n4P8n4Bcn"
+        krinner_x_a: "CdAHkAHoA+gDkAHAB8AL4AEDA9AHYFTg/yfg/yfgFyc="
+        krinner_4h_a: "CdAHkAHoA+gDkAHAB8AL4AEXA9AHYFTg/yfg/yfgFyc="
+        krinner_br2_a: "BdAH6AOQAUADgAUB6APAC+ABFwPQB2BU4P8n4P8n4Bcn"
+        krinner_br3_a: "CdAH6AOQAZAB6ANAB8AD4AMPBZAB0AdgVOD/J+D/J+AXJw=="
+        krinner_br4_a: "CdAH6AOQAZAB6APgCweACwPQB2BU4P8n4P8n4Bcn"
+        krinner_br5_a: "B9AH6AOQAZABQAUB6AOABYAP4AELA9AHYFTg/yfg/yfgFyc="
+        krinner_on_b: "BdAH6AOQAUADQAXAC+ADAwWQAdAHYFTg/yfg/yfgFyc="
+        krinner_off_b: "BdAH6AOQAUADQAXAC8APgAMD0AdgVOD/J+D/J+AXJw=="
+        krinner_tr_b: "CdAHkAHoA+gDkAHAB+ADA4AFA9AHYFTg/yfg/yfgFyc="
+        krinner_sl_b: "BdAH6AOQAUADQAXAC+ADDwWQAdAHYFTg/yfg/yfgFyc="
+        krinner_fs_b: "BdAH6AOQAUADQAXAC+ADEwWQAdAHYFTg/yfg/yfgFyc="
+        krinner_x_b: "CdAHkAHoA+gDkAHAB8AD4AEJA9AHYFTg/yfg/yfgFyc="
+        krinner_4h_b: "CdAHkAHoA+gDkAHAB8AD4AEXA9AHYFTg/yfg/yfgFyc="
+        krinner_br2_b: "BdAH6AOQAUADgAUB6APAD+ABFwPQB2BU4P8n4P8n4Bcn"
+        krinner_br3_b: "CdAH6AOQAZAB6ANAB+ALAwWQAdAHYFTg/yfg/yfgFyc="
+        krinner_br4_b: "CdAH6AOQAZAB6APgAwfgAwMFkAHQB2BU4P8n4P8n4Bcn"
+        krinner_br5_b: "B9AH6AOQAZABQAUB6AOABeAFAwWQAdAHYFTg/yfg/yfgFyc="
+        krinner_on_c: "BdAH6AOQAUADQAXgAwfgARcD0AdgVOD/J+D/J+AXJw=="
+        krinner_off_c: "BdAH6AOQAUADQAXgBweAAwPQB2BU4P8n4P8n4Bcn"
+        krinner_tr_c: "CdAHkAHoA+gDkAHgBwfACwWQAdAHYFTg/yfg/yfgFyc="
+        krinner_sl_c: "BdAH6AOQAUADQAXgDQcD0AdgVOD/J+D/J+AXJw=="
+        krinner_fs_c: "BdAH6AOQAUADQAXgAwfACwWQAdAHYFTg/yfg/yfgFyc="
+        krinner_x_c: "CdAHkAHoA+gDkAHgCweAAwPQB2BU4P8n4P8n4Bcn"
+        krinner_4h_c: "CdAHkAHoA+gDkAHgEQcD0AdgVOD/J+D/J+AXJw=="
+        krinner_br2_c: "BdAH6AOQAUADgAWAA+ABCUAXA9AHYFTg/yfg/yfgFyc="
+        krinner_br3_c: "CdAH6AOQAZAB6ANAB+AHC4APA9AHYFTg/yfg/yfgFyc="
+        krinner_br4_c: "CdAH6AOQAZAB6APAB8ALwAMFkAHQB2BU4P8n4P8n4Bcn"
+        krinner_br5_c: "B9AH6AOQAZABQAUB6APAC4ANgAMFkAHQB2BU4P8n4P8n4Bcn"
+        kubb_temu_on: "BSgjlBEwAuADAQGaBuAFD8ATwAPgAw/gDy/gEz/gCwM="
+        kubb_temu_off: "BSgjlBEwAuADAQGaBuAFD8ATwAPgAw/gAy/gCzfgB1PgA0fgAwM="
+        kubb_temu_candle: "BSgjlBEwAuADAQGaBuAFD8ATwAPgAw/gBy/gAxfgCz/gC09AAw=="
+        kubb_temu_light: "BSgjlBEwAuADAQGaBuAFD8ATwAPgAw/gAy/gByPgE1PgAytAAw=="
+        kubb_temu_dim: "BSgjlBEwAuADAQGaBuAFD8ATwAPgAw/gEy/gDz/gB0NAAw=="
+        kubb_temu_bright: "BSgjlBEwAuADAQGaBuAFD8ATwAPgAw/gAy/gAzfgB0PgDzfAAw=="
+    sequence:
+      - condition: template
+        value_template: "{{ command in codes }}"
+      - action: text.set_value
+        target:
+          entity_id: text.stue_ir_fjernkontroll_ir_code_to_send
+        data:
+          value: "{{ codes[command] }}"
+      - delay:
+          milliseconds: 1000
+
+template:
+  - light:
+      - name: "Juletrelys A"
+        unique_id: ir_living_room_christmas_tree_a
+        default_entity_id: light.living_room_christmas_tree_a
+        turn_on:
+          - action: script.living_room_ir_send
+            data:
+              command: krinner_on_a
+        turn_off:
+          - action: script.living_room_ir_send
+            data:
+              command: krinner_off_a
+      - name: "Juletrelys B"
+        unique_id: ir_living_room_christmas_tree_b
+        default_entity_id: light.living_room_christmas_tree_b
+        turn_on:
+          - action: script.living_room_ir_send
+            data:
+              command: krinner_on_b
+        turn_off:
+          - action: script.living_room_ir_send
+            data:
+              command: krinner_off_b
+      - name: "Juletrelys C"
+        unique_id: ir_living_room_christmas_tree_c
+        default_entity_id: light.living_room_christmas_tree_c
+        turn_on:
+          - action: script.living_room_ir_send
+            data:
+              command: krinner_on_c
+        turn_off:
+          - action: script.living_room_ir_send
+            data:
+              command: krinner_off_c
+      - name: "Kubbelys Temu"
+        unique_id: ir_living_room_candle
+        default_entity_id: light.living_room_candle
+        turn_on:
+          - action: script.living_room_ir_send
+            data:
+              command: kubb_temu_on
+        turn_off:
+          - action: script.living_room_ir_send
+            data:
+              command: kubb_temu_off
+  - button:
+      - name: "Juletrelys A Dim 1"
+        unique_id: ir_juletrelys_a_dim_1
+        default_entity_id: button.juletrelys_a_dim_1
+        press:
+          - action: script.living_room_ir_send
+            data:
+              command: krinner_on_a
+      - name: "Juletrelys A Dim 2"
+        unique_id: ir_juletrelys_a_dim_2
+        default_entity_id: button.juletrelys_a_dim_2
+        press:
+          - action: script.living_room_ir_send
+            data:
+              command: krinner_br2_a
+      - name: "Juletrelys A Dim 3"
+        unique_id: ir_juletrelys_a_dim_3
+        default_entity_id: button.juletrelys_a_dim_3
+        press:
+          - action: script.living_room_ir_send
+            data:
+              command: krinner_br3_a
+      - name: "Juletrelys A Dim 4"
+        unique_id: ir_juletrelys_a_dim_4
+        default_entity_id: button.juletrelys_a_dim_4
+        press:
+          - action: script.living_room_ir_send
+            data:
+              command: krinner_br4_a
+      - name: "Juletrelys A Dim 5"
+        unique_id: ir_juletrelys_a_dim_5
+        default_entity_id: button.juletrelys_a_dim_5
+        press:
+          - action: script.living_room_ir_send
+            data:
+              command: krinner_br5_a
+      - name: "Juletrelys A Timer Start"
+        unique_id: ir_juletrelys_a_timer_start
+        default_entity_id: button.juletrelys_a_timer_start
+        press:
+          - action: script.living_room_ir_send
+            data:
+              command: krinner_tr_a
+      - name: "Juletrelys A Timer Stop"
+        unique_id: ir_juletrelys_a_timer_stop
+        default_entity_id: button.juletrelys_a_timer_stop
+        press:
+          - action: script.living_room_ir_send
+            data:
+              command: krinner_4h_a
+      - name: "Juletrelys A Sakte Blink"
+        unique_id: ir_juletrelys_a_sakte_blink
+        default_entity_id: button.juletrelys_a_sakte_blink
+        press:
+          - action: script.living_room_ir_send
+            data:
+              command: krinner_sl_a
+      - name: "Juletrelys A Rask Blink"
+        unique_id: ir_juletrelys_a_rask_blink
+        default_entity_id: button.juletrelys_a_rask_blink
+        press:
+          - action: script.living_room_ir_send
+            data:
+              command: krinner_fs_a
+      - name: "Juletrelys A Superlight"
+        unique_id: ir_juletrelys_a_superlight
+        default_entity_id: button.juletrelys_a_superlight
+        press:
+          - action: script.living_room_ir_send
+            data:
+              command: krinner_x_a
+      - name: "Juletrelys B Dim 1"
+        unique_id: ir_juletrelys_b_dim_1
+        default_entity_id: button.juletrelys_b_dim_1
+        press:
+          - action: script.living_room_ir_send
+            data:
+              command: krinner_on_b
+      - name: "Juletrelys B Dim 2"
+        unique_id: ir_juletrelys_b_dim_2
+        default_entity_id: button.juletrelys_b_dim_2
+        press:
+          - action: script.living_room_ir_send
+            data:
+              command: krinner_br2_b
+      - name: "Juletrelys B Dim 3"
+        unique_id: ir_juletrelys_b_dim_3
+        default_entity_id: button.juletrelys_b_dim_3
+        press:
+          - action: script.living_room_ir_send
+            data:
+              command: krinner_br3_b
+      - name: "Juletrelys B Dim 4"
+        unique_id: ir_juletrelys_b_dim_4
+        default_entity_id: button.juletrelys_b_dim_4
+        press:
+          - action: script.living_room_ir_send
+            data:
+              command: krinner_br4_b
+      - name: "Juletrelys B Dim 5"
+        unique_id: ir_juletrelys_b_dim_5
+        default_entity_id: button.juletrelys_b_dim_5
+        press:
+          - action: script.living_room_ir_send
+            data:
+              command: krinner_br5_b
+      - name: "Juletrelys B Timer Start"
+        unique_id: ir_juletrelys_b_timer_start
+        default_entity_id: button.juletrelys_b_timer_start
+        press:
+          - action: script.living_room_ir_send
+            data:
+              command: krinner_tr_b
+      - name: "Juletrelys B Timer Stop"
+        unique_id: ir_juletrelys_b_timer_stop
+        default_entity_id: button.juletrelys_b_timer_stop
+        press:
+          - action: script.living_room_ir_send
+            data:
+              command: krinner_4h_b
+      - name: "Juletrelys B Sakte Blink"
+        unique_id: ir_juletrelys_b_sakte_blink
+        default_entity_id: button.juletrelys_b_sakte_blink
+        press:
+          - action: script.living_room_ir_send
+            data:
+              command: krinner_sl_b
+      - name: "Juletrelys B Rask Blink"
+        unique_id: ir_juletrelys_b_rask_blink
+        default_entity_id: button.juletrelys_b_rask_blink
+        press:
+          - action: script.living_room_ir_send
+            data:
+              command: krinner_fs_b
+      - name: "Juletrelys B Superlight"
+        unique_id: ir_juletrelys_b_superlight
+        default_entity_id: button.juletrelys_b_superlight
+        press:
+          - action: script.living_room_ir_send
+            data:
+              command: krinner_x_b
+      - name: "Juletrelys C Dim 1"
+        unique_id: ir_juletrelys_c_dim_1
+        default_entity_id: button.juletrelys_c_dim_1
+        press:
+          - action: script.living_room_ir_send
+            data:
+              command: krinner_on_c
+      - name: "Juletrelys C Dim 2"
+        unique_id: ir_juletrelys_c_dim_2
+        default_entity_id: button.juletrelys_c_dim_2
+        press:
+          - action: script.living_room_ir_send
+            data:
+              command: krinner_br2_c
+      - name: "Juletrelys C Dim 3"
+        unique_id: ir_juletrelys_c_dim_3
+        default_entity_id: button.juletrelys_c_dim_3
+        press:
+          - action: script.living_room_ir_send
+            data:
+              command: krinner_br3_c
+      - name: "Juletrelys C Dim 4"
+        unique_id: ir_juletrelys_c_dim_4
+        default_entity_id: button.juletrelys_c_dim_4
+        press:
+          - action: script.living_room_ir_send
+            data:
+              command: krinner_br4_c
+      - name: "Juletrelys C Dim 5"
+        unique_id: ir_juletrelys_c_dim_5
+        default_entity_id: button.juletrelys_c_dim_5
+        press:
+          - action: script.living_room_ir_send
+            data:
+              command: krinner_br5_c
+      - name: "Juletrelys C Timer Start"
+        unique_id: ir_juletrelys_c_timer_start
+        default_entity_id: button.juletrelys_c_timer_start
+        press:
+          - action: script.living_room_ir_send
+            data:
+              command: krinner_tr_c
+      - name: "Juletrelys C Timer Stop"
+        unique_id: ir_juletrelys_c_timer_stop
+        default_entity_id: button.juletrelys_c_timer_stop
+        press:
+          - action: script.living_room_ir_send
+            data:
+              command: krinner_4h_c
+      - name: "Juletrelys C Sakte Blink"
+        unique_id: ir_juletrelys_c_sakte_blink
+        default_entity_id: button.juletrelys_c_sakte_blink
+        press:
+          - action: script.living_room_ir_send
+            data:
+              command: krinner_sl_c
+      - name: "Juletrelys C Rask Blink"
+        unique_id: ir_juletrelys_c_rask_blink
+        default_entity_id: button.juletrelys_c_rask_blink
+        press:
+          - action: script.living_room_ir_send
+            data:
+              command: krinner_fs_c
+      - name: "Juletrelys C Superlight"
+        unique_id: ir_juletrelys_c_superlight
+        default_entity_id: button.juletrelys_c_superlight
+        press:
+          - action: script.living_room_ir_send
+            data:
+              command: krinner_x_c
+      - name: "Kubbelys Temu Flamme"
+        unique_id: ir_kubbelys_temu_flamme
+        default_entity_id: button.kubbelys_temu_flamme
+        press:
+          - action: script.living_room_ir_send
+            data:
+              command: kubb_temu_candle
+      - name: "Kubbelys Temu Lys"
+        unique_id: ir_kubbelys_temu_lys
+        default_entity_id: button.kubbelys_temu_lys
+        press:
+          - action: script.living_room_ir_send
+            data:
+              command: kubb_temu_light
+      - name: "Kubbelys Temu Svakere"
+        unique_id: ir_kubbelys_temu_svakere
+        default_entity_id: button.kubbelys_temu_svakere
+        press:
+          - action: script.living_room_ir_send
+            data:
+              command: kubb_temu_dim
+      - name: "Kubbelys Temu Lysere"
+        unique_id: ir_kubbelys_temu_lysere
+        default_entity_id: button.kubbelys_temu_lysere
+        press:
+          - action: script.living_room_ir_send
+            data:
+              command: kubb_temu_bright
