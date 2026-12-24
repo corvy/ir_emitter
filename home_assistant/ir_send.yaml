@@ -1,7 +1,7 @@
 # Shared IR sender. Every device file in this repo uses it.
 #
 # This is a script for the Home Assistant UI. Do not put it in the packages folder.
-# See the quick start in README.md for how to add it.
+# See README.md for how to add it.
 # Change the entity below to the "IR code to send" entity of your own IR blaster.
 
 alias: IR send
