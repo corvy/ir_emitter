@@ -33,4 +33,4 @@ sequence:
           data:
             value: "{{ code }}"
         - delay:
-            milliseconds: 1500
+            seconds: 3

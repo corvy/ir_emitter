@@ -62,10 +62,8 @@ For Tuya/Zosung emitters. Use the channel your candles are set to.
 | Fast blink | `BdAH6AOQAUADQAXgAwfACwWQAdAHYFTglyc=` |
 | Superlight | `CdAHkAHoA+gDkAHgCweAAwPQB2BU4Jcn` |
 
-**Some candles don't react?** Send the code three times with a 1.5 second pause. `krinner_lumix.yaml` already does this
+**Some candles don't react?** Send the code three times with a 3 second pause. `krinner_lumix.yaml` already does this
 for on, off and brightness.
-
-**Don't use longer codes.** These repeat the signal 5 times. With 15 repeats, our UFO-R11 stopped responding.
 
 ## Signal
 

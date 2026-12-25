@@ -53,7 +53,8 @@ To learn a code from your own remote, press **Learn IR code** on the emitter, pr
 | Problem | Solution |
 |---|---|
 | Some lights don't react | Add `times: 3` under `code:`, or move the emitter. Only repeat on, off and brightness. |
-| The emitter stops responding | Take the batteries out for 10 seconds. Use short codes and fresh batteries. |
+| The UFO-R11 stops responding | A [known problem](https://github.com/Koenkk/zigbee2mqtt/issues/23686). Take the batteries out for 10 seconds. Use new batteries, and pair it through a router that always has power. Ours has worked since we moved it from an IKEA bulb to a Namron dimmer, but we don't know if IKEA was the cause. |
+| It keeps happening | Try a USB-powered IR emitter. |
 | You want to know when it stops | Add the [`blaster_alert.yaml`](home_assistant/blaster_alert.yaml) automation. |
 | It stopped after you renamed the emitter | Update the entity in the `IR send` script. |
 | The status is wrong | IR is one-way. Home Assistant only shows the last command it sent. |
