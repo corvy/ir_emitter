@@ -10,7 +10,7 @@ Ready-made infrared codes, so you don't have to learn them yourself.
 **Tested with the MOES UFO-R11** and Zigbee2MQTT. The codes should work with most other IR emitters:
 
 - **Tuya/Zosung emitters:** use the codes as they are.
-- **Other emitters:** use the raw timings or NEC codes on the device page.
+- **Other emitters:** use the raw or NEC codes on the device page.
 
 Check Home Assistant's [built-in infrared integrations](https://www.home-assistant.io/integrations/infrared/) first.
 If your device is supported there, you don't need this repo.
